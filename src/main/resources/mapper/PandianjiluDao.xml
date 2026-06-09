@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.PandianjiluDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.PandianjiluEntity" id="pandianjiluMap">
+        <result property="pandianbianhao" column="pandianbianhao"/>
+        <result property="zichanmingcheng" column="zichanmingcheng"/>
+        <result property="zichanleibie" column="zichanleibie"/>
+        <result property="pandianshuliang" column="pandianshuliang"/>
+        <result property="zichanshuliang" column="zichanshuliang"/>
+        <result property="pandianchayi" column="pandianchayi"/>
+        <result property="pandianbeizhu" column="pandianbeizhu"/>
+        <result property="pandianshijian" column="pandianshijian"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.PandianjiluVO" >
+		SELECT * FROM pandianjilu  pandianjilu         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.PandianjiluVO" >
+		SELECT  pandianjilu.* FROM pandianjilu  pandianjilu 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.PandianjiluView" >
+
+		SELECT  pandianjilu.* FROM pandianjilu  pandianjilu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.PandianjiluView" >
+		SELECT * FROM pandianjilu  pandianjilu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
